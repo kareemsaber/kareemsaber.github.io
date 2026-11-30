@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="#2c4138" stroke-width="1"/></pattern></defs>
+<path fill="#162925" d="M0 0h1200v620H0z"/><path fill="url(#grid)" d="M0 0h1200v620H0z"/>
+<path stroke="#2c4138" stroke-width="1.4" d="M47 64V47h17m1072 0h17v17m0 492v17h-17M64 573H47v-17"/>
+<g stroke="#82b7a5" stroke-width="2.4" fill="#243b34">
+<path d="M179 161h144l35 35v114H179zM323 161v35h35"/>
+<path d="M179 326h144l35 35v114H179zM323 326v35h35"/>
+<rect x="501" y="245" width="199" height="145" rx="6"/>
+<path d="M847 245h138l37 37v108H847zM985 245v37h37"/>
+</g>
+<g stroke="#5f9484" stroke-width="3"><path d="M208 220h119m-119 23h77m-77 24h103m-103 118h119m-119 23h77m-77 24h103m563-124h116m-116 25h81m-81 23h103"/></g>
+<g stroke="#b9e8c9" stroke-width="3">
+<path d="M359 235h54l62 81h24m-140 85h54l62-85m225 0h145m-32-10 10 10-10 10"/>
+<path d="M546 318h107m-87-17 9 17-9 17m69-34-9 17 9 17"/>
+</g>
+<g fill="#b9e8c9"><circle cx="477" cy="316" r="6"/><circle cx="745" cy="316" r="6"/></g>
+</svg>

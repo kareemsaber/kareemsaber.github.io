@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit portfolio | Karim Saber</title>
+<style>
+:root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #10191f; color: #f1f4f2; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 68rem; padding: clamp(1.2rem, 4vw, 3rem); }
+a { color: #88e1ed; }
+header { margin-bottom: 2rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; letter-spacing: -.065em; margin: .7rem 0; }
+h2 { margin: 0 0 .5rem; letter-spacing: -.035em; }
+p { color: #bacad0; margin: .45rem 0 1rem; }
+main { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 1.35rem; align-items: start; }
+section { border-top: 1px solid #526a6e; padding: 1.05rem 0; min-width: 0; }
+img { display: block; width: min(100%, 14rem); aspect-ratio: 4/5; object-fit: cover; object-position: center 32%; margin: .85rem 0; border: 1px solid #526a6e; }
+label { display: grid; gap: .3rem; margin: .7rem 0; font-weight: 600; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea { width: 100%; min-width: 0; padding: .5rem .65rem; background: #1c2a32; border: 1px solid #526a6e; border-radius: 0; }
+textarea { resize: vertical; }
+button { margin: .4rem .3rem .3rem 0; padding: .55rem .8rem; background: #88e1ed; color: #10191f; border: 1px solid #88e1ed; cursor: pointer; font-weight: 650; }
+button.secondary { background: transparent; color: #f1f4f2; border-color: #526a6e; }
+button:disabled { opacity: .67; cursor: wait; }
+:focus-visible { outline: 2px solid #88e1ed; outline-offset: 3px; }
+.project-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .7rem; }
+details { margin: .7rem 0; }
+summary { cursor: pointer; color: #d4e2e4; }
+[role=status]:empty, ul:empty, #view-draft[hidden] { display: none; }
+ul { padding-left: 1rem; }
+.project-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.project-list li { border-bottom: 1px solid #394d56; padding: .58rem 0; display: flex; align-items: center; justify-content: space-between; gap: .45rem 1rem; flex-wrap: wrap; }
+.project-list strong { overflow-wrap: anywhere; }
+.project-list small { color: #bacad0; margin-left: .45rem; }
+.project-list button { margin: 0 .35rem 0 0; padding: .3rem .65rem; }
+fieldset { min-width: 0; margin: .85rem 0; padding: .8rem; border: 1px solid #526a6e; }
+legend { font-weight: 700; padding: 0 .35rem; }
+.option { display: flex; align-items: center; gap: .5rem; }
+.option input { width: auto; }
+.attachment-list { list-style: none; padding: 0; }
+.attachment-list li { padding: .4rem 0; border-top: 1px solid #394d56; }
+[hidden] { display: none !important; }
+@media (max-width: 690px) { main { grid-template-columns: 1fr; } }
+@media (max-width: 415px) { .project-fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+<a href="/">← Back to portfolio</a>
+<h1>Edit portfolio</h1>
+<p>Manage your profile and case studies in the local review build.</p>
+</header>
+<main>
+<section aria-labelledby="portrait-title">
+<h2 id="portrait-title">Profile photo</h2>
+<img id="portrait" src="/__review/portrait.webp" alt="Current portfolio portrait">
+<form id="photo-form">
+<label>Choose a photo <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
+<p>JPEG, PNG or WebP, up to 12 MB. The photo appears on Home and About.</p>
+<button type="submit">Save photo</button>
+</form>
+<p id="photo-status" role="status"></p>
+</section>
+<section aria-labelledby="project-title">
+<h2 id="project-title">Projects</h2>
+<ul id="projects" class="project-list" aria-label="Manage projects"></ul>
+<h3 id="form-title" tabindex="-1">Add a project</h3>
+<form id="project-form">
+<div class="project-fields">
+<label>Project name <input name="name" maxlength="80" required></label>
+<label>Category <select name="group"><option>Aviation &amp; Engineering</option><option>Enterprise Software</option></select></label>
+</div>
+<label>Subtitle <input name="subtitle" maxlength="130" required></label>
+<label>Project summary <textarea name="summary" rows="3" maxlength="800" required></textarea></label>
+<details>
+<summary>Additional case study details</summary>
+<div class="project-fields">
+<label>Industry <input name="industry" maxlength="80"></label>
+<label>Project period <input name="period" maxlength="70"></label>
+<label>Status <input name="status" maxlength="80" placeholder="Draft"></label>
+</div>
+<label>Technologies, separated by commas <input name="technologies" maxlength="240"></label>
+<label>Problem <textarea name="problem" rows="2" maxlength="2000"></textarea></label>
+<label>Solution <textarea name="solution" rows="2" maxlength="2000"></textarea></label>
+<label>My contribution <textarea name="role" rows="2" maxlength="2000"></textarea></label>
+<label>Capabilities, one per line <textarea name="capabilities" rows="3" maxlength="4000"></textarea></label>
+<label>Architecture steps, one per line as Name | Description <textarea name="architecture" rows="3" maxlength="4000"></textarea></label>
+<label>Technical challenge <textarea name="challenge" rows="2" maxlength="2000"></textarea></label>
+<label>Value <textarea name="value" rows="2" maxlength="2000"></textarea></label>
+<label>Limitations <textarea name="limitation" rows="2" maxlength="2000"></textarea></label>
+<label>Future direction <textarea name="direction" rows="2" maxlength="2000"></textarea></label>
+</details>
+<fieldset>
+<legend>Project photos and videos</legend>
+<label>Add photos or videos <input id="attachments" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,.webm,.mp4"></label>
+<p>JPEG, PNG and WebP up to 12 MB. MP4 and WebM up to 250 MB each.</p>
+<label class="option"><input type="checkbox" name="usePhotoCover" checked> Use the first uploaded photo as the project cover</label>
+<div id="original-media" hidden>
+<p>Keep these original project assets visible</p>
+<div id="original-options"></div>
+</div>
+<ul class="attachment-list" id="attachment-list" aria-label="Uploaded media"></ul>
+</fieldset>
+<button type="submit">Save project draft</button>
+<button id="new-project" class="secondary" type="button" hidden>Add another project</button>
+<button id="rebuild" class="secondary" type="button">Rebuild preview</button>
+</form>
+<p id="project-status" role="status"></p>
+<a id="view-draft" hidden>Open updated preview</a>
+</section>
+</main>
+<script src="/__owner/editor.js" defer></script>
+</body>
+</html>

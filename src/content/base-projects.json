@@ -1,0 +1,326 @@
+[
+  {
+    "slug": "charting-software",
+    "illustration": "/images/charting-software.svg",
+    "socialImage": "/branding/social-charting-software.jpg",
+    "name": "Charting Software",
+    "subtitle": "Automated aeronautical chart production",
+    "industry": "Aeronautical cartography",
+    "group": "Aviation & Engineering",
+    "period": "Sep 2026 – Present",
+    "status": "Engineering prototype",
+    "summary": "A local production workflow that brings AIP, survey and GIS evidence together to generate source-linked aerodrome chart drafts in CAD.",
+    "problem": "Aeronautical chart production involves extracting publication data, reconciling survey and spatial sources, and repeating CAD work as the evidence changes. Each handoff makes it harder to establish where an individual value or feature originated.",
+    "solution": "I developed a Windows charting workspace that indexes sources, checks inputs, assembles aerodrome geometry and prepares editable drawings. The workflow carries evidence into the draft so an engineer can review both the output and the inputs behind it.",
+    "role": "I contributed to AIP extraction, survey and GIS integration, chart digitizing, source-linked draft generation and the AutoCAD handoff. My recent work included generating drafts from reviewed GIS layers.",
+    "capabilities": [
+      "AIP PDF indexing, supported publication comparison and aerodrome data extraction.",
+      "Survey, DXF, GeoPackage and georeferenced GeoTIFF inputs, with assisted tracing and OpenCV candidate detection.",
+      "Runway, aerodrome and parking/docking engineering drafts, with selected DWG, PDF and geospatial exports.",
+      "A bounded Type A draft workflow for one departure direction, plus separate Type B evidence review and export.",
+      "Source-linked revisions, engineering readiness checks and optional local AI review suggestions."
+    ],
+    "architecture": [
+      {
+        "name": "Source intake",
+        "description": "AIP publications, survey data, reviewed GIS vectors and imagery are indexed and retained as identifiable evidence."
+      },
+      {
+        "name": "Geometry & checks",
+        "description": "Python normalizes inputs, transforms coordinates with PyProj and prepares chart features and review items."
+      },
+      {
+        "name": "Draft handoff",
+        "description": "Streamlit coordinates the workflow. SQLite tracks local work, and AutoCAD handles editable DWG and plotted PDF output."
+      }
+    ],
+    "stack": [
+      "Python",
+      "Streamlit",
+      "AutoCAD",
+      "QGIS",
+      "GDAL",
+      "PyProj",
+      "SQLite",
+      "OpenCV",
+      "Ollama"
+    ],
+    "challenge": "Different inputs use different grids, precision and revision conventions. The workflow has to preserve source identity while making geometry comparable and carrying unresolved discrepancies into engineering review.",
+    "value": "A repeatable workflow turns reviewed layers into an editable draft and gives reviewers a traceable way to investigate differences.",
+    "limitation": "Outputs are engineering drafts requiring qualified review. Type B chart geometry and broad cross-airport accuracy evaluation remain future work.",
+    "direction": "Extend source profiles and evaluate repeatability across aerodromes using approved survey controls and explicit acceptance criteria.",
+    "media": {
+      "poster": "charting-workspace.webp",
+      "previewDuration": "0:23",
+      "previewTranscript": "Follow a chart from aerodrome selection and source review through readiness checks, draft generation, DWG export, and the Engineering Draft opened in AutoCAD.",
+      "label": "Engineering draft workflow",
+      "duration": "0:48",
+      "transcript": "The recording follows the aerodrome workspace from project and evidence selection through readiness checks, draft configuration and generation, then shows the drawing handoff in AutoCAD. The resulting chart is an engineering draft.",
+      "frames": [
+        {
+          "file": "charting-workspace.webp",
+          "label": "Aerodrome workspace",
+          "detail": "Project context and source evidence in the charting workspace."
+        },
+        {
+          "file": "charting-readiness.webp",
+          "label": "Readiness checks",
+          "detail": "Reviewing the source and geometry checks before generating a draft."
+        },
+        {
+          "file": "charting-configuration.webp",
+          "label": "Draft configuration",
+          "detail": "Selecting inputs for the aerodrome drawing."
+        },
+        {
+          "file": "charting-cad.webp",
+          "label": "AutoCAD handoff",
+          "detail": "Editable aerodrome geometry opened for engineering review."
+        },
+        {
+          "file": "charting-oejn.webp",
+          "label": "Aerodrome Chart · Engineering Draft",
+          "detail": "The supplied draft cites AIRAC amendment 13/26, effective 24 December 2026. Its release status is Engineering Draft."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "flight-plan-simulator",
+    "illustration": "/images/flight-plan-simulator.svg",
+    "socialImage": "/branding/social-flight-plan-simulator.jpg",
+    "name": "Flight Plan Simulator",
+    "subtitle": "3D geospatial flight procedure visualization",
+    "industry": "Aviation technology",
+    "group": "Aviation & Engineering",
+    "period": "Oct 2026 – Present",
+    "status": "Training prototype",
+    "summary": "An interactive procedure workspace for building flight plans, inspecting navigation data and replaying modeled trajectories over geographic scenery.",
+    "problem": "Static charts and structured procedure files make it difficult to see how navigation references, restrictions and aircraft movement relate across flight phases.",
+    "solution": "I built a local simulator workspace that loads supported procedure files or manual entries, presents the navigation and altitude context, and replays saved plans in 2D or 3D.",
+    "role": "My repository work includes the procedure workspace, dedicated simulator view, and modeled approach, missed-approach and holding transitions.",
+    "capabilities": [
+      "Manual flight-plan entry and supported Simulator XML and AIXM 5.1 imports.",
+      "Departure, en-route, arrival, approach and missed-approach phase workspaces, with saved plans.",
+      "Conventional and selected RNAV/RNP navigation logic, bounded ILS and holding scenarios, and runway movement models.",
+      "2D and 3D replay with pilot, external and overhead perspectives and optional terrain imagery.",
+      "Obstacle imports and preliminary spatial screening for engineering review."
+    ],
+    "architecture": [
+      {
+        "name": "Procedure workspace",
+        "description": "TypeScript and Vite support the browser editor and Three.js renders aircraft, route and terrain context."
+      },
+      {
+        "name": "Simulation services",
+        "description": "FastAPI exposes plans and reference data. Python domain modules and GeographicLib implement geodesic calculations and supported leg execution."
+      },
+      {
+        "name": "Spatial persistence",
+        "description": "PostgreSQL and PostGIS, provisioned with Docker, store plans and aeronautical reference data."
+      }
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "TypeScript",
+      "Three.js",
+      "Vite",
+      "PostgreSQL",
+      "PostGIS",
+      "GeographicLib",
+      "Docker"
+    ],
+    "challenge": "Procedure legs depend on references, units, direction and source completeness. Modeling the handoffs between approach, go-around and holding requires explicit assumptions and handling for unsupported or ambiguous data.",
+    "value": "The workspace makes procedure data and modeled flight behavior inspectable together, helping users explore geometric relationships and identify inputs that need closer review.",
+    "limitation": "Training and engineering prototype with bounded scenario coverage. Operational navigation, certified simulation, procedure validation and obstacle clearance require separate approved systems and processes.",
+    "direction": "Expand validated procedure coverage and maintain reproducible checks for source readiness, leg transitions and playback.",
+    "media": {
+      "poster": "simulator-poster.webp",
+      "previewDuration": "0:12",
+      "previewTranscript": "See procedure and navigation context, an approach in the external aircraft view, and a 3D trajectory replay.",
+      "label": "Procedure review and 3D replay",
+      "duration": "0:53",
+      "transcript": "The recording shows a saved flight plan, procedure and navigation data, then the simulator replay with geographic scenery, changing aircraft perspectives and an approach sequence.",
+      "credit": "Google Maps imagery appears in the recording. The application controls and trajectory visualization are the simulator’s own.",
+      "frames": [
+        {
+          "file": "simulator-plan.webp",
+          "label": "Flight plan editor",
+          "detail": "Inspecting a saved plan and its phases."
+        },
+        {
+          "file": "simulator-navigation.webp",
+          "label": "Procedure and navigation data",
+          "detail": "Reviewing procedure details and navigation references."
+        },
+        {
+          "file": "simulator-terrain.webp",
+          "label": "3D replay",
+          "detail": "Aircraft and trajectory in the geographic scene."
+        },
+        {
+          "file": "simulator-approach.webp",
+          "label": "Approach perspective",
+          "detail": "The modeled aircraft and runway environment during approach."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pdcs",
+    "illustration": "/images/pdcs.svg",
+    "socialImage": "/branding/social-pdcs.jpg",
+    "name": "PDCS",
+    "subtitle": "Project Data Consistency System",
+    "industry": "Engineering quality assurance",
+    "group": "Aviation & Engineering",
+    "period": "Nov 2026 – Present",
+    "status": "Requirements development",
+    "summary": "A proposed engineering quality assurance workflow for comparing evidence across related charts, survey reports, tables and aeronautical publications.",
+    "problem": "A project may repeat the same value across several deliverables. Each source can use a different precision, revision or coordinate reference, which makes manual comparison difficult and can hide systematic errors.",
+    "solution": "I developed a requirements baseline for a standalone quality control platform. The initial aerodrome pilot defines supported document profiles, verified observations, compatible revision pairs and a scoped release gate.",
+    "role": "I contributed to requirements engineering, the proposed validation methodology, evidence traceability and acceptance planning for the aerodrome pilot.",
+    "capabilities": [
+      "Planned native document ingestion and source-linked observations with original precision and evidence locators.",
+      "Planned normalization, revision compatibility and context matching across approved document pairs.",
+      "Planned deterministic comparisons for coordinates, elevations, runway geometry and declared distances within approved criteria.",
+      "Planned discrepancy reporting, manual verification, local quality control summaries and explicit dispositions.",
+      "Later scope includes local OCR and vision-assisted extraction, CAD and graphical checks, and broader engineering applications."
+    ],
+    "architecture": [
+      {
+        "name": "Capture evidence",
+        "description": "Register the delivery package, compatible revisions and approved native document profiles. Preserve the exact evidence location and original value."
+      },
+      {
+        "name": "Compare values",
+        "description": "Normalize context and references, match field observations, then apply deterministic rules with versioned criteria."
+      },
+      {
+        "name": "Engineer review",
+        "description": "Report agreement, disagreements, coverage gaps and shared source lineage. Record a review disposition and release decision separately."
+      }
+    ],
+    "stack": [
+      "Requirements engineering",
+      "Geospatial validation",
+      "Rule-based QA",
+      "Evidence traceability"
+    ],
+    "challenge": "A matching number establishes agreement. Independent correctness requires separate evidence, and release approval is an engineering decision. The requirements track all three as distinct outcomes.",
+    "value": "The proposed workflow would give engineers an auditable record of what was compared, what remains unresolved and why a release decision was made.",
+    "limitation": "The requirements and pilot boundary are documented. Final requirements sign-off and implementation of the pilot are pending.",
+    "direction": "Confirm the source profiles, comparison rules and expected outcomes with an approved dataset. Include cases for incompatible revisions, incomplete extraction and shared-source errors."
+  },
+  {
+    "slug": "dynamic",
+    "illustration": "/images/dynamic.webp",
+    "socialImage": "/branding/social-dynamic.jpg",
+    "name": "Dynamic",
+    "subtitle": "Multi-tenant VoIP CRM SaaS platform",
+    "industry": "Telecommunications software",
+    "group": "Enterprise Software",
+    "period": "Jan 2026 – Jul 2026",
+    "status": "Implementation evidenced",
+    "summary": "A team-built SaaS platform that connects browser telephony with customer, support and subscription workflows.",
+    "problem": "Calls, customer records, support queues and subscriptions often live in separate systems. Agents lose context at handoffs while platform operators manage users, consumption and tenant boundaries across different tools.",
+    "solution": "The team integrated a browser CRM with telephony, tenant administration, ticketing and usage workflows. The application combines synchronous API operations with real-time events and background jobs.",
+    "role": "I contributed as a full-stack engineer on the team. My CV records work across VoIP web applications, NestJS and Next.js features, and API and SQL integration. Repository history supports code contribution at the product level, with individual feature ownership left unspecified.",
+    "capabilities": [
+      "Browser SIP integration, Asterisk AMI connectivity and call-management interfaces.",
+      "Tenant administration, authentication and role-aware user, extension and team management.",
+      "Customer contacts, leads, tickets, notifications and SLA policy data.",
+      "Subscription plans, call history, usage and billing records, audit logs and analytics views.",
+      "REST API, Socket.IO infrastructure, background queue components and Jest test infrastructure."
+    ],
+    "architecture": [
+      {
+        "name": "Browser CRM",
+        "description": "Next.js, React and TypeScript provide agent workflows with SIP.js for browser telephony."
+      },
+      {
+        "name": "Application services",
+        "description": "NestJS provides REST services, authentication and Socket.IO events. An Asterisk AMI adapter connects telephony events to the platform."
+      },
+      {
+        "name": "Data & jobs",
+        "description": "Prisma models tenant and application data in PostgreSQL. Redis and BullMQ support background processing."
+      }
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "Asterisk AMI",
+      "SIP.js",
+      "Socket.IO",
+      "Docker",
+      "JWT",
+      "Swagger",
+      "Jest"
+    ],
+    "challenge": "Real-time telephony events must retain operational context while application workflows keep tenant scoping, agent permissions and billing data consistent.",
+    "value": "Agents can work with customer and support context alongside calls. Platform teams can administer tenants, plans and usage in the same product.",
+    "limitation": "Implementation was verified in source. Live telephony, billing outcomes and production coverage were outside this assessment.",
+    "direction": "A future verification pass could exercise tenant isolation, SIP and AMI event correlation, and usage reconciliation against controlled fixtures."
+  },
+  {
+    "slug": "real-estate-crm",
+    "illustration": "/images/real-estate-crm.svg",
+    "socialImage": "/branding/social-real-estate-crm.jpg",
+    "name": "Real Estate CRM",
+    "subtitle": "Enterprise ERP and geospatial platform",
+    "industry": "Real estate and ERP",
+    "group": "Enterprise Software",
+    "period": "2026",
+    "status": "Implementation evidenced",
+    "summary": "A team-built CRM connecting Odoo property inventory and sales data with browser-based maps and operational views.",
+    "problem": "Property inventory, sales opportunities, customer information and financial records become difficult to reconcile when teams maintain separate spreadsheets, maps and ERP views.",
+    "solution": "The team connected a web CRM to a custom Odoo module. The browser supports day-to-day inventory and sales workflows while the ERP represents property structures, customer records and installment arrangements.",
+    "role": "I contributed as a team member on the ERP-integrated web application. Repository history specifically attributes the Odoo data wiring for the Units and Opportunities views to my account.",
+    "capabilities": [
+      "Property hierarchy covering projects, sectors, buildings and unit inventory.",
+      "Customer, lead and sales opportunity views against ERP-backed data.",
+      "Leaflet map with geographic project and property context.",
+      "Odoo models and XML views for installment systems and lines, activities and letters of intent.",
+      "Dashboard and reporting views, with authentication and Odoo API integration."
+    ],
+    "architecture": [
+      {
+        "name": "Operations web app",
+        "description": "Next.js, React and TypeScript render inventory, CRM and reporting views. Leaflet provides interactive geographic context."
+      },
+      {
+        "name": "Integration layer",
+        "description": "A Next.js route and client data adapters connect the browser workflows to Odoo endpoints."
+      },
+      {
+        "name": "ERP & persistence",
+        "description": "Python models and XML views extend Odoo 18. Docker configuration provisions Odoo and PostgreSQL."
+      }
+    ],
+    "stack": [
+      "Python",
+      "Odoo 18",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Leaflet",
+      "REST-style HTTP APIs",
+      "XML",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "challenge": "ERP records and browser views model relationships differently. Inventory and opportunity workflows depend on consistent identifiers, status mapping and treatment of missing geographic fields.",
+    "value": "A single workflow links available units with customer and sales context, while maps help staff understand where projects and inventory sit.",
+    "limitation": "Implementation was verified in source. Production reconciliation, geographic data quality and end-to-end reporting outcomes were outside this assessment.",
+    "direction": "Validate field mapping, cross-system reconciliation and reporting against an approved test dataset with representative inventory and financing scenarios."
+  }
+]

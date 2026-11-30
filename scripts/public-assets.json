@@ -1,0 +1,21 @@
+{
+  "releaseCandidates": [
+    ".nojekyll",
+    "branding/font-licenses.txt",
+    "branding/mark.svg",
+    "branding/social.jpg",
+    "branding/social-charting-software.jpg",
+    "branding/social-flight-plan-simulator.jpg",
+    "branding/social-pdcs.jpg",
+    "branding/social-dynamic.jpg",
+    "branding/social-real-estate-crm.jpg",
+    "cv/karim-saber-cv.pdf",
+    "images/karim-saber.webp",
+    "images/charting-software.svg",
+    "images/flight-plan-simulator.svg",
+    "images/pdcs.svg",
+    "images/dynamic.webp",
+    "images/real-estate-crm.svg"
+  ],
+  "approvedApplicationAssets": []
+}
