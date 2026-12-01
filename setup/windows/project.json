@@ -1,0 +1,37 @@
+{
+  "id": "portfolio",
+  "title": "Portfolio Editor",
+  "folder": "Portfolio",
+  "shortcut": "Edit Karim Saber Portfolio",
+  "archive": "Portfolio-Editor-Windows.zip",
+  "platform": "Windows 11 x64",
+  "nodeMin": 22,
+  "nodeMax": 26,
+  "nodeVersion": "24.22.3",
+  "dependencies": [
+    "Git for Windows",
+    "Node.js 22 or compatible",
+    "Windows Script Host (existing desktop shortcut)",
+    "Next.js/TypeScript/npm lockfile"
+  ],
+  "repos": [
+    {
+      "name": "kareemsaber.github.io",
+      "url": "https://github.com/kareemsaber/kareemsaber.github.io.git",
+      "commit": "a9e15964d5df0189d74d6d6ac203ebd7eb470e7d",
+      "branch": "main"
+    }
+  ],
+  "dependencyInstall": [
+    "npm ci",
+    "npm run build (local review export)"
+  ],
+  "configuration": [
+    "Editable main branch tracks origin/main.",
+    "Private media and editor drafts remain under .private and require separate transfer."
+  ],
+  "startup": {
+    "command": ".private/open-portfolio-editor.js",
+    "url": "http://127.0.0.1:4173/__owner/"
+  }
+}
